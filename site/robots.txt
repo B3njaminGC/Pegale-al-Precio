@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://b3njamingc.github.io/Pegale-al-Precio/sitemap.xml

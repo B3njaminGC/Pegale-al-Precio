@@ -5,6 +5,7 @@ Todos los cambios importantes del proyecto se anotan acá. El formato sigue [Kee
 ## [Sin publicar]
 
 ### Añadido
+- Sitio web del proyecto (`site/`) para GitHub Pages, con simulador de puntaje, y el workflow `pages.yml` que lo publica. Sus pruebas están en `tests/site.test.mjs`.
 - Verificación automática en cada push (workflow `Verificar`): sintaxis de los scripts, pruebas de Node, `flutter analyze` y `flutter test`.
 - Pruebas nuevas de la lógica del juego y una prueba que revisa la forma de `data/products.json` y que el plan diario no repita productos.
 - Formularios de GitHub para reportar errores, sugerir mejoras y avisar de productos raros.

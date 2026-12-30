@@ -13,9 +13,10 @@ Esta guía es para quien quiera tocar el código, compilar o publicar una versi�
 | `data/pool-skip.json` | Ids de productos que no tienen ofertas, para no volver a consultarlos cada noche. También lo escribe el workflow. |
 | `scripts/` | `fetch-products.mjs` (productos curados de `catalog.json`), `build-pool.mjs` (miles de productos a partir de `pool-seeds*.json`), `diagnostico/` (pruebas manuales de Mercado Libre y Firebase). |
 | `database.rules.json` | Reglas de seguridad de Firebase Realtime Database. |
+| `site/` | La página web del proyecto (HTML, CSS y un poco de JavaScript, sin compilar). Ver [Sitio web](#sitio-web). |
 | `ci/debug.keystore` | Llave con la que se firma siempre el APK. |
 | `tools/core.reference.js` | Versión en JavaScript de la lógica del puntaje, de cuando el juego era web. Solo sirve para generar los valores de referencia de las pruebas de `test/core_test.dart`. |
-| `.github/workflows/` | `verificar.yml` (pruebas en cada push), `build-apk.yml` (compila y publica), `update-products.yml` (actualización nocturna), `probe-*.yml` (diagnósticos manuales). |
+| `.github/workflows/` | `verificar.yml` (pruebas en cada push), `build-apk.yml` (compila y publica), `update-products.yml` (actualización nocturna), `pages.yml` (publica `site/`), `probe-*.yml` (diagnósticos manuales). |
 
 La carpeta `android/` **no está en el repositorio**: la genera `flutter create` en cada compilación (ver más abajo) y está en `.gitignore`.
 
@@ -115,6 +116,17 @@ La app juega solo con productos reales (`src: "ml"`) si hay al menos 20.
 Todos juegan los mismos 5 productos porque salen del plan `daily` del archivo de productos. Si el plan todavía no llegó (o falta algún producto), la app calcula los 5 con una semilla que depende de la fecha, de forma repetible en cualquier celular (`dailyItems` en `core.dart`). La fecha es la de Argentina (UTC-3) y la semana empieza el lunes.
 
 El celular guarda por día el resultado (`pap.daily.<fecha>`) y el progreso (`pap.dailyprog.<fecha>`). Al ranking se sube una sola vez por día; las reglas del servidor rechazan un segundo intento.
+
+## Sitio web
+
+La carpeta `site/` es la página del proyecto, publicada en GitHub Pages: <https://b3njamingc.github.io/Pegale-al-Precio/>. Es HTML, CSS y un poco de JavaScript, sin dependencias ni compilación, y usa los colores del juego (`lib/theme.dart`).
+
+- **Publicación**: `.github/workflows/pages.yml` sube `site/` cada vez que cambia en `main`. Hay que activarlo una sola vez en *Settings → Pages → Build and deployment → Source: GitHub Actions*. La actualización nocturna de productos no la dispara, porque solo mira `site/**`.
+- **Descarga**: los botones apuntan a `releases/latest/download/pegale-al-precio.apk`, así que no hay que tocar la página en cada versión. `site/app.js` además consulta la API pública de GitHub para mostrar la versión y el tamaño; si falla, queda el enlace fijo.
+- **Simulador de puntaje**: repite la cuenta de `roundScore()` y `multOf()` de `lib/core.dart`. Si se cambia el puntaje en la app, hay que cambiarlo también en `site/app.js` (la prueba `tests/site.test.mjs` avisa si las constantes dejan de coincidir).
+- **Probarla en local**: `python3 -m http.server -d site 8000` y abrir <http://localhost:8000>.
+- **Ilustración**: el hero muestra un producto y precios de ejemplo, no una captura ni una foto de Mercado Libre. No se publican fotos de productos en la página.
+- Los textos salen del README: si cambia lo que el juego hace o no hace, hay que cambiarlo en los dos.
 
 ## Diagnósticos manuales
 
