@@ -3,6 +3,7 @@
 [![Verificar](https://github.com/B3njaminGC/Pegale-al-Precio/actions/workflows/verificar.yml/badge.svg)](https://github.com/B3njaminGC/Pegale-al-Precio/actions/workflows/verificar.yml)
 [![Última versión](https://img.shields.io/github/v/release/B3njaminGC/Pegale-al-Precio?label=versi%C3%B3n)](https://github.com/B3njaminGC/Pegale-al-Precio/releases/latest)
 [![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE)
+[![Sitio web](https://img.shields.io/badge/sitio-web-79c2ff.svg)](https://b3njamingc.github.io/Pegale-al-Precio/)
 
 Juego para celular Android: ves la foto y la ficha de un producto real que se vende en Mercado Libre Argentina, fijás cuánto creés que cuesta (en pesos) y el juego te muestra el precio real y te da puntos según qué tan cerca estuviste.
 

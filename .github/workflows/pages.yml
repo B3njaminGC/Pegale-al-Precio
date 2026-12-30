@@ -1,0 +1,43 @@
+# Publica la carpeta site/ como página web en GitHub Pages
+# (https://b3njamingc.github.io/Pegale-al-Precio/). Se ejecuta cuando cambia site/ en main,
+# o a mano desde la pestaña Actions.
+#
+# Hace falta activarlo una sola vez: Settings → Pages → Build and deployment → Source:
+# "GitHub Actions". Sin eso, el paso de deploy falla.
+name: Sitio web
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Una sola publicación a la vez; si llega otra, espera a que termine la actual.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
